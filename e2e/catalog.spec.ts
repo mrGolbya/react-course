@@ -28,6 +28,10 @@ test.beforeEach(async ({ page }) => {
 
 test('pagination updates URL', async ({ page }) => {
   await page.goto('/characters?page=1');
+
+  // Ждём, пока загрузятся данные и появится пагинация
+  await expect(page.getByRole('button', { name: /next/i })).toBeVisible();
+
   await page.getByRole('button', { name: /next/i }).click();
   await expect(page).toHaveURL(/page=2/);
 });
